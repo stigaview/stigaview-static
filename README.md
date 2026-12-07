@@ -17,15 +17,7 @@ products
 ```
 
 ## Usage
-You will need Python 3.11+.
-On macOS the provided BSD sed will not work for the site maps.
-You will need to install GNU sed.
-
-```
-$ brew install gnu-sed
-```
-
-Next, install the Python dependencies.
+You will need Python 3.11+. Install the Python dependencies.
 
 ```
 $ python -m venv .venv
@@ -37,6 +29,9 @@ To build the site run
 ```
 $ make
 ```
+
+The build writes `out/sitemap.xml` and its numbered sitemap files. Each numbered
+file lists up to 10,000 URLs. `robots.txt` points crawlers to the index.
 
 ## License
 This program is free software; you can redistribute it and/or modify
