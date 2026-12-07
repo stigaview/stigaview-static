@@ -2,20 +2,14 @@ RM = rm
 MKDIR = mkdir
 PYTHON = python
 CP = cp
-FIND = find
-
-UNAME := $(shell uname)
-ifeq ($(UNAME), Darwin)
-SED = gsed
-else
-SED = sed
-endif
 
 OUT = out
 
 .PHONY: all clean build copy_assets minify_static sitemap check-product-files
 
-all: build copy_assets minify_static sitemap
+all: build
+	@$(MAKE) copy_assets
+	@$(MAKE) minify_static sitemap
 
 build:
 	@$(RM) -rf $(OUT)
@@ -29,9 +23,7 @@ minify_static:
 	@$(PYTHON) utils/minify.py --output_path $(OUT)/
 
 sitemap:
-	@$(FIND) "$(OUT)/" -name "*.html" > "$(OUT)/sitemap.txt"
-	@$(SED) -i "s#out#https://stigaview.com#" "$(OUT)/sitemap.txt"
-	@$(SED) -i "s#/index.html##" "$(OUT)/sitemap.txt"
+	@$(PYTHON) utils/sitemap.py "$(OUT)"
 
 clean:
 	@$(RM) -rf $(OUT)
