@@ -553,3 +553,7 @@ em {
 .alert-yellow a {
     color: oklch(35.9% 0.144 278.697);
 }
+
+.span1 {
+    overflow-wrap: anywhere;
+}
